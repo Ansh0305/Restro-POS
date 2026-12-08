@@ -33,8 +33,8 @@ export const sidebarNavigation: SidebarSection[] = [
         iconName: 'CalendarCheck',
         href: '/reservations',
         subItems: [
-          { id: 'res-list', label: 'All Bookings', href: '/reservations' },
-          { id: 'res-calendar', label: 'Calendar View', href: '/reservations/calendar' },
+          { id: 'res-list', label: 'All Reservations', href: '/reservations' },
+          { id: 'res-calendar', label: 'Calendar', href: '/reservations/calendar' },
         ],
       },
       { id: 'tables', label: 'Tables', iconName: 'Grid3X3', href: '/tables' },

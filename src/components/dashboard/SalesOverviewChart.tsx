@@ -121,8 +121,8 @@ export default function SalesOverviewChart() {
           {/* Horizontal Gridlines & Left/Right Axis Labels */}
           {yTicks.map((tick) => {
             const y = paddingTop + (chartHeight / gridSteps) * (gridSteps - tick);
-            const leftVal = (maxRevenue / gridSteps) * tick;
-            const rightVal = (maxOrders / gridSteps) * tick;
+            const leftVal = Math.round((maxRevenue / gridSteps) * tick);
+            const rightVal = Math.round((maxOrders / gridSteps) * tick);
 
             return (
               <g key={tick}>
@@ -180,7 +180,7 @@ export default function SalesOverviewChart() {
                   height={pt.barHeight}
                   rx="4"
                   fill={isHovered ? '#94a3b8' : '#cbd5e1'}
-                  opacity={isHovered ? 0.9 : 0.65}
+                  opacity={isHovered ? 0.6 : 0.35}
                   className="transition-all duration-200"
                 />
                 {/* Invisible hover trigger area spanning entire column */}

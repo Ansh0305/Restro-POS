@@ -123,7 +123,7 @@ export default function CategoryRevenueChart() {
       </div>
 
       {/* Category Legend matching screenshot */}
-      <div className="grid grid-cols-3 gap-y-2.5 gap-x-3 pt-4 border-t border-slate-100 text-xs">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-y-2.5 gap-x-3 pt-4 border-t border-slate-100 text-xs">
         {categoryRevenueData.map((item: CategoryRevenueItem, index: number) => {
           const isHovered = hoveredIndex === index;
           return (
