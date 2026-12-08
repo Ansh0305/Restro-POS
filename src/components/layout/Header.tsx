@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import {
   Menu,
   Search,
@@ -20,8 +22,17 @@ interface HeaderProps {
 }
 
 export default function Header({ onToggleSidebar, onToggleMobile }: HeaderProps) {
+  const pathname = usePathname();
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+
+  const getPageTitle = (path: string) => {
+    if (path === '/pos') return 'POS / Order Taking';
+    if (path === '/orders') return 'Orders';
+    if (path.startsWith('/reservations')) return 'Reservations';
+    return 'Restaurant Overview';
+  };
+  const pageTitle = getPageTitle(pathname);
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
@@ -38,12 +49,12 @@ export default function Header({ onToggleSidebar, onToggleMobile }: HeaderProps)
   return (
     <header className="sticky top-0 z-30 h-16 bg-white border-b border-slate-200/90 flex items-center justify-between px-4 sm:px-6">
       {/* Left: Sidebar Toggle & Breadcrumb */}
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-2 sm:gap-4 min-w-0">
         {/* Desktop Toggle */}
         <button
           type="button"
           onClick={onToggleSidebar}
-          className="hidden lg:flex p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+          className="hidden lg:flex p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors shrink-0"
           aria-label="Toggle sidebar"
         >
           <Menu className="w-5 h-5" />
@@ -53,24 +64,27 @@ export default function Header({ onToggleSidebar, onToggleMobile }: HeaderProps)
         <button
           type="button"
           onClick={onToggleMobile}
-          className="flex lg:hidden p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+          className="flex lg:hidden p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors shrink-0"
           aria-label="Open mobile menu"
         >
           <Menu className="w-5 h-5" />
         </button>
 
         {/* Breadcrumb Navigation */}
-        <nav className="flex items-center text-sm font-medium">
-          <span className="text-slate-500 hover:text-slate-700 transition-colors cursor-pointer">
+        <nav className="flex items-center text-xs sm:text-sm font-medium truncate min-w-0">
+          <Link
+            href="/"
+            className="hidden sm:inline text-slate-500 hover:text-slate-700 transition-colors shrink-0"
+          >
             Dashboard
-          </span>
-          <span className="mx-2 text-slate-300">/</span>
-          <span className="text-slate-800 font-semibold">Restaurant Overview</span>
+          </Link>
+          <span className="hidden sm:inline mx-2 text-slate-300 shrink-0">/</span>
+          <span className="text-slate-800 font-semibold truncate">{pageTitle}</span>
         </nav>
       </div>
 
       {/* Right: Search, Date, Utilities & Avatar */}
-      <div className="flex items-center gap-2 sm:gap-3">
+      <div className="flex items-center gap-1 sm:gap-3 shrink-0">
         {/* Global Search Bar */}
         <div className="relative hidden md:block">
           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">

@@ -61,7 +61,7 @@ const ICON_MAP: Record<string, React.ElementType> = {
 export default function Sidebar({ isCollapsed, isMobileOpen, onCloseMobile }: SidebarProps) {
   const pathname = usePathname();
   const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({
-    reservations: false,
+    reservations: true,
     'menu-mgmt': false,
     kitchen: false,
     reports: false,
@@ -143,6 +143,7 @@ export default function Sidebar({ isCollapsed, isMobileOpen, onCloseMobile }: Si
                 const isExpanded = expandedItems[item.id];
 
                 if (hasSubItems && !isCollapsed) {
+                  const isParentOpenOrActive = pathname.startsWith(item.href);
                   return (
                     <div key={item.id} className="space-y-1">
                       <button
@@ -150,8 +151,8 @@ export default function Sidebar({ isCollapsed, isMobileOpen, onCloseMobile }: Si
                         onClick={() => toggleExpand(item.id)}
                         className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 group
                           ${
-                            isActive
-                              ? 'bg-orange-500 text-white shadow-sm'
+                            isParentOpenOrActive
+                              ? 'text-white hover:bg-slate-800/60'
                               : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                           }
                         `}
@@ -159,8 +160,8 @@ export default function Sidebar({ isCollapsed, isMobileOpen, onCloseMobile }: Si
                         <div className="flex items-center gap-3">
                           <span
                             className={
-                              isActive
-                                ? 'text-white'
+                              isParentOpenOrActive
+                                ? 'text-slate-300 group-hover:text-white'
                                 : 'text-slate-400 group-hover:text-slate-200 transition-colors'
                             }
                           >
@@ -188,7 +189,7 @@ export default function Sidebar({ isCollapsed, isMobileOpen, onCloseMobile }: Si
                                 className={`block px-3 py-1.5 rounded-lg text-xs font-medium transition-colors
                                   ${
                                     isSubActive
-                                      ? 'text-orange-400 font-semibold'
+                                      ? 'text-orange-500 font-semibold'
                                       : 'text-slate-400 hover:text-white hover:bg-slate-800/40'
                                   }
                                 `}
